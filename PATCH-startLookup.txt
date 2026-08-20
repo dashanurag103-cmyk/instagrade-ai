@@ -1,0 +1,42 @@
+'
+// PATCH: replace the existing startLookup function in components/analyzer.tsx with this version.
+const startLookup = async () => {
+  if (!username) {
+    setNotice("Please enter a valid Instagram username or public profile URL.");
+    return;
+  }
+
+  setChecking(true);
+  setNotice(null);
+  setAudit(null);
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+
+  try {
+    const response = await fetch("/api/profile/lookup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ profile: username, accountType, goals: selectedGoals, customGoal }),
+      signal: controller.signal,
+      cache: "no-store",
+    });
+
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !data?.ok) {
+      throw new Error(data?.message || `Profile lookup failed (${response.status}).`);
+    }
+
+    setAudit(data);
+  } catch (error) {
+    const message = error instanceof DOMException && error.name === "AbortError"
+      ? "The profile lookup timed out. Check the server/data-source connection and try again."
+      : error instanceof Error
+        ? error.message
+        : "This profile could not be analyzed.";
+    setNotice(message);
+  } finally {
+    clearTimeout(timeout);
+    setChecking(false);
+  }
+};

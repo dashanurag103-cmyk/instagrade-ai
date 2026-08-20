@@ -1,0 +1,13 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowRight, BarChart3, Check, Sparkles, Target } from "lucide-react";
+import { motion } from "motion/react";
+
+export default function Landing() {
+  return <main className="home-shell">
+    <nav className="nav"><div className="logo"><span className="logo-dot" /> InstaGrade <em>AI</em></div><div className="nav-links"><a href="#how">How it works</a><Link href="/tools">Free tools</Link><Link className="nav-cta" href="/analyze">Analyze profile <ArrowRight size={15} /></Link></div></nav>
+    <section className="hero"><div className="hero-copy"><div className="eyebrow"><Sparkles size={14} /> AI profile audit</div><h1>Make your Instagram look <span>intentional.</span></h1><p>Tell InstaGrade what kind of account you’re building. Give us a public profile, and get a goal-aware audit with clear fixes—not generic social media advice.</p><div className="hero-actions"><Link className="primary-btn large" href="/analyze">Analyze a profile <ArrowRight size={17} /></Link><Link className="ghost-btn large" href="/tools">Explore tools</Link></div><div className="hero-trust"><span><Check size={13} /> No password</span><span><Check size={13} /> Public data only</span><span><Check size={13} /> AI optional</span></div></div><motion.div className="hero-card" initial={{ opacity: 0, y: 20, rotate: 2 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: .6 }}><div className="mini-label">PROFILE HEALTH</div><div className="mini-score">82<span>/100</span></div><div className="mini-bars"><div><span>Bio clarity</span><i style={{ width: "91%" }} /></div><div><span>Positioning</span><i style={{ width: "86%" }} /></div><div><span>Content</span><i style={{ width: "78%" }} /></div><div><span>Branding</span><i style={{ width: "74%" }} /></div></div><div className="mini-alert"><Target size={14} /> Highest priority · clarify visitor next step</div></motion.div></section>
+    <section id="how" className="how"><div className="section-title"><span>01 — How it works</span><h2>One profile. One goal. One useful report.</h2></div><div className="feature-grid"><article><div className="feature-icon"><BarChart3 size={18} /></div><h3>Score what matters</h3><p>Different account types get different weights, so an educator is not judged like an aesthetic page.</p></article><article><div className="feature-icon"><Target size={18} /></div><h3>Find the biggest gap</h3><p>See the highest-priority issue first, with a concrete next action.</p></article><article><div className="feature-icon"><Sparkles size={18} /></div><h3>Add AI when available</h3><p>Gemini explains the result and suggests rewrites while the rule-based audit remains usable on its own.</p></article></div></section>
+  </main>;
+}
